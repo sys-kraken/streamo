@@ -270,11 +270,13 @@ object NewPipeRepo : VideoSource {
         mixed.filter { it.url !in watched }.distinctBy { it.url }
     }
 
-    override suspend fun explore(kioskId: String): List<VideoItem> = io {
-        // Some charts don't exist everywhere (e.g. YouTube has no Music chart for the
-        // Philippines). Then show the US chart rather than an error.
-        runCatching { kiosk(kioskId, null) }.getOrElse { kiosk(kioskId, ContentCountry("US")) }
-    }
+    override suspend fun explore(kioskId: String): List<VideoItem> = StandIns.orSearch(kioskId, list = {
+        io {
+            // Some charts don't exist everywhere (e.g. YouTube has no Music chart for the
+            // Philippines). Then show the US chart rather than an error.
+            runCatching { kiosk(kioskId, null) }.getOrElse { kiosk(kioskId, ContentCountry("US")) }
+        }
+    }, search = ::search)
 
     private fun kiosk(kioskId: String, country: ContentCountry?): List<VideoItem> {
         val extractor = yt.kioskList.getExtractorById(kioskId, null)
