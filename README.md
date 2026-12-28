@@ -56,6 +56,11 @@ adb install -r app-release.apk
 
 Once installed, later versions can be installed from **Settings → Check for updates**.
 
+## Streamo TV
+
+A separate app for Android TV boxes, used with a remote or a mouse. It has its own release (`tv-v…`) with
+`Streamo-TV-….apk`; copy that to the box, or install it with `adb`. What it does and how it works: [tv/README.md](tv/README.md).
+
 ## Building
 
 Needs JDK 17 and the Android SDK (both are installed on this PC: Temurin JDK 17 and the SDK in
@@ -105,6 +110,13 @@ It compares the release's tag with the version inside the installed app.
 > If the tag is newer than the `versionName` built into the APK, phones keep offering the same update forever,
 > even right after installing it. Always change the version in step 1 *before* building.
 
+**Streamo TV** gets a release of its own, tagged `tv-v` + version, that is **not** marked as the latest release:
+phones only look at the latest one, and would be offered the TV app otherwise.
+
+```bash
+gh release create tv-v1.0.1 Streamo-TV-1.0.1.apk --latest=false --title "Streamo TV 1.0.1"
+```
+
 The APK **must** be signed with the key in `keystore/`, or phones will refuse to install it over the old one.
 `keystore/` and `*.apk` are in `.gitignore`. Never commit the key to the public repo.
 
@@ -133,6 +145,7 @@ so an iPhone version can use the same code. Android uses NewPipeExtractor and Me
 | Plays YouTube's separate picture and sound files together | `app/.../player/StreamSourceFactory.kt` |
 | Updates from GitHub releases | `app/.../data/Updater.kt` |
 | iPhone parts | `shared/src/iosMain/`, `iosApp/` |
+| TV app | `tv/` |
 
 Licensing note: NewPipeExtractor is GPLv3, so if you ever share Streamo outside the family,
 its source code has to be shared too.

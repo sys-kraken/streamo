@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Streamo</string>
+    <color name="icon_bg">#FFFFFF</color>
+    <!-- Used to tell which card a view belongs to, and which video its picture is for. -->
+    <item name="picture_url" type="id" />
+    <style name="Theme.StreamoTv" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <!-- Streamo draws its own white highlight -->
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

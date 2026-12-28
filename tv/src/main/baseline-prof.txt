@@ -1,0 +1,10 @@
+# Code Android prepares ahead of time (overnight) instead of running it slowly the first times: the screens,
+# the lists, thumbnails and what is saved on the TV. Without this the first scrolls after an update stutter.
+HSPLcom/streamo/tv/**->**(**)**
+HSPLcom/streamo/app/data/**->**(**)**
+HSPLandroidx/leanback/widget/**->**(**)**
+HSPLandroidx/recyclerview/widget/**->**(**)**
+HSPLcoil3/**->**(**)**
+HSPLokio/**->**(**)**
+HSPLkotlinx/coroutines/**->**(**)**
+HSPLkotlinx/serialization/json/**->**(**)**
